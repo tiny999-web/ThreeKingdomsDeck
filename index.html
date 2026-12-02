@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1a1410">
+  <title>三国卡组 - 百关挑战</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game">
+    <section class="enemy-panel">
+      <div class="panel-header">
+        <h2 id="enemy-name">敌人</h2>
+        <div id="enemy-intent" class="intent">意图</div>
+      </div>
+      <div class="stat-row">
+        <span id="enemy-hp" class="hp-text">HP 0/0</span>
+        <span id="enemy-block" class="block-text">格挡 0</span>
+      </div>
+      <div class="hp-bar"><div id="enemy-hp-fill" class="hp-fill enemy-fill"></div></div>
+    </section>
+
+    <section class="player-panel">
+      <div class="stat-row">
+        <span id="player-hp" class="hp-text">HP 0/0</span>
+        <span id="player-block" class="block-text">格挡 0</span>
+        <span id="player-energy" class="energy-text">能量 0/0</span>
+      </div>
+      <div class="hp-bar"><div id="player-hp-fill" class="hp-fill player-fill"></div></div>
+      <div class="deck-row">
+        <span id="battle-progress">第 1/100 关</span>
+        <span id="war-power" class="secondary-stat">战意 0</span>
+        <button id="gold-chip-button" class="gold-chip" type="button" aria-label="打开金币商店">金币 <strong id="player-gold">0</strong></button>
+      </div>
+      <div class="action-row">
+        <button id="end-turn" class="btn-end" type="button">结束回合</button>
+        <button id="open-shop" class="btn-shop" type="button">特殊卡</button>
+      </div>
+      <div class="pile-row">
+        <span id="deck-count">牌堆 0</span>
+        <span id="discard-count">弃牌 0</span>
+      </div>
+    </section>
+
+    <section id="hand" class="hand" aria-label="手牌"></section>
+
+    <details class="log-details">
+        <summary>战斗记录<span id="operator-entry" class="operator-entry" role="button" tabindex="0" aria-label="打开运营通道">运营</span></summary>
+      <section id="battle-log" class="battle-log" aria-live="polite"></section>
+    </details>
+  </main>
+
+  <div id="overlay" class="overlay hidden">
+    <div id="overlay-content" class="overlay-card"></div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
